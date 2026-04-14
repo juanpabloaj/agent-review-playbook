@@ -1,0 +1,9 @@
+# Changelog
+
+## 2026-04-14
+- Created initial reusable playbook repository.
+- Added the compact workflow document.
+- Added operating notes for orchestration, re-review, and fix verification.
+- Added minimal templates for contract, implementation record, review verdict, and board entry.
+- Added `tmux_orchestration.md` so the tmux layer is operationally reusable without external explanation.
+- Added `QUICKSTART.md` and `project_addendum.template.md` so the playbook can be adopted in another repository without relying on prior chat context.

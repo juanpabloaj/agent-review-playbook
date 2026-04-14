@@ -55,6 +55,17 @@ Copy `templates/board_entry.md` and fill in:
 
 A work item should not start without a visible board entry.
 
+Suggested board states:
+- `in_progress`
+- `ready_for_review`
+- `re_review_required`
+- `blocked`
+- `done`
+
+Use `re_review_required` when the reviewer already issued a verdict and the code
+or artifacts changed afterward. This prevents stale reviews from being mistaken
+for current ones.
+
 ## 4. Add a local project addendum
 
 Create one small repo-specific file using `project_addendum.template.md`.
@@ -113,6 +124,8 @@ Apply the bug response rule:
 ## 9. If review becomes stale
 
 If code or artifacts changed after review, the next review must be done from the current filesystem state only.
+
+Before that review happens, move the board state to `re_review_required`.
 
 Do not trust:
 - old grep output

@@ -26,11 +26,28 @@ For multi-agent work, keep one small board file with at least:
 
 The board is the quickest way to see current state without reading the full chat.
 
+Recommended status values:
+- `in_progress`
+- `ready_for_review`
+- `re_review_required`
+- `blocked`
+- `done`
+
+Use `re_review_required` when:
+- a review verdict already exists
+- code or artifacts changed after that verdict
+- the old verdict is now stale and must not be trusted
+
+This state is different from `ready_for_review`.
+- `ready_for_review` means the next review is the first real review for the current work state
+- `re_review_required` means there was a prior review, but it was invalidated by later changes
+
 ## 3. Re-review must be filesystem-based
 
 If code or artifacts change after a review verdict:
 - the next review must be a fresh review against the current files on disk
 - the reviewer must not rely on old grep results, old verdict text, or memory of prior state
+- the board should move to `re_review_required`, not back to `ready_for_review`
 
 This rule exists because stale reviews are one of the most common multi-agent failures.
 
